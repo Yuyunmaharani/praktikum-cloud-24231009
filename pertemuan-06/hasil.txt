@@ -1,0 +1,365 @@
+root@ubuntu:~$ apt update && apt install -y docker.io
+Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease
+Get:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:3 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Get:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Get:5 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1549 kB]
+Get:6 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1312 kB]
+Get:7 http://archive.ubuntu.com/ubuntu noble-updates/main Translation-en [329 kB]
+Get:8 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Components [189 kB]         
+Get:9 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1757 kB]             
+Get:10 http://archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [363 kB]             
+Get:11 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Components [389 kB]         
+Get:12 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]          
+Get:13 http://security.ubuntu.com/ubuntu noble-security/main Translation-en [259 kB]               
+Get:14 http://security.ubuntu.com/ubuntu noble-security/main amd64 Components [55.1 kB]           
+Get:15 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1291 kB]            
+Get:16 http://security.ubuntu.com/ubuntu noble-security/universe Translation-en [274 kB]     
+Get:17 http://archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]          
+Get:18 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Components [76.9 kB]                  
+Get:19 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]                     
+Get:20 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]                       
+Get:21 http://archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]              
+Get:22 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Components [940 B]              
+Get:23 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Components [5740 B]                 
+Get:24 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]                 
+Get:25 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Components [12.6 kB]               
+Get:26 http://security.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]                
+Get:27 http://security.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+Fetched 13.3 MB in 4s (3688 kB/s)                                       
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+77 packages can be upgraded. Run 'apt list --upgradable' to see them.
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+docker.io is already the newest version (29.1.3-0ubuntu3~24.04.2).
+The following package was automatically installed and is no longer required:
+  squashfs-tools
+Use 'apt autoremove' to remove it.
+0 upgraded, 0 newly installed, 0 to remove and 77 not upgraded.
+root@ubuntu:~$ ]docker run --rm hello-world
+Command ']docker' not found, did you mean:
+  command 'kdocker' from deb kdocker (5.4-1)
+  command 'docker' from deb docker.io (29.1.3-0ubuntu3~24.04.2)
+  command 'docker' from deb podman-docker (4.9.3+ds1-1ubuntu0.2)
+Try: apt install <deb name>
+root@ubuntu:~$ docker run --rm hello-world
+Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world
+4f55086f7dd0: Pull complete 
+Digest: sha256:8c1bdbe92e92a6c632bd8ece95b3547a40c7607df1e44fd91f649a030a4abdd1
+Status: Downloaded newer image for hello-world:latest
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+
+To try something more ambitious, you can run an Ubuntu container with:
+ $ docker run -it ubuntu bash
+
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+
+root@ubuntu:~$ docker pull adminer
+Using default tag: latest
+latest: Pulling from library/adminer
+916b0eb93fde: Pull complete 
+67b5f11f599d: Pull complete 
+2dce0980ab73: Pull complete 
+8b8ed5394f69: Pull complete 
+7c77737aaab3: Pull complete 
+2fd671e2766e: Pull complete 
+35aa20afe75a: Pull complete 
+f998dfdaa849: Pull complete 
+d881ae2e6a77: Pull complete 
+637c54c6e8da: Pull complete 
+e1a54dc68237: Pull complete 
+4f4fb700ef54: Pull complete 
+c3a3311cbdcb: Pull complete 
+7589acede07b: Pull complete 
+010d4ff76e3d: Pull complete 
+7eb96ddae7d6: Pull complete 
+Digest: sha256:ca19a3992ca910769482874ddea3420da330232d29b36586ee3a78e0766dbfa5
+Status: Downloaded newer image for adminer:latest
+docker.io/library/adminer:latest
+root@ubuntu:~$ docker volume create data-web
+data-web
+root@ubuntu:~$ docker run -d --name web -p 8080:80 -v data-web:/usr/share/nginx/html nginx:alpine
+Unable to find image 'nginx:alpine' locally
+alpine: Pulling from library/nginx
+881fc932939e: Pull complete 
+430378e043df: Pull complete 
+a9c6fa43bf1a: Pull complete 
+f4ebd0cf1851: Pull complete 
+d72716520005: Pull complete 
+efd59dbee6cb: Pull complete 
+1dbf173d44d8: Pull complete 
+2059805b74b5: Pull complete 
+Digest: sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
+Status: Downloaded newer image for nginx:alpine
+22161134ab039a463ca92696726ce4eb8888575de848c2539645850bdfdea353
+root@ubuntu:~$ docker exec web sh -c 'echo "<h1>Data di volume - NIM 24231009</h1>" > /usr/share/nginx/html/index.html'
+root@ubuntu:~$ curl localhost:8080
+<h1>Data di volume - NIM 24231009</h1>
+root@ubuntu:~$ docker rm -f web
+web
+root@ubuntu:~$ docker run -d --name web-baru -p 8080:80 -v data-web:/usr/share/nginx/html nginx:alpine
+20f190e557a07e730951b1bf44128cc6b08c4e12da07710b803ee574d8ddb292
+root@ubuntu:~$ curl localhost:8080                                                                    
+<h1>Data di volume - NIM 24231009</h1>
+root@ubuntu:~$ docker volume inspect data-web
+[
+    {
+        "CreatedAt": "2026-12-15T01:40:32Z",
+        "Driver": "local",
+        "Labels": null,
+        "Mountpoint": "/var/lib/docker/volumes/data-web/_data",
+        "Name": "data-web",
+        "Options": null,
+        "Scope": "local"
+    }
+]
+root@ubuntu:~$ mkdir -p /root/situs
+root@ubuntu:~$ echo "<h1>Bind mount - [nama] - NIM 24231009</h1>" > /root/situs/index.html
+root@ubuntu:~$ docker run -d --name web-bind -p 8081:80 -v /root/situs:/usr/share/nginx/html:ro nginx:alpine
+cfb4c09cef38095c6345b3b658e4f36c1416c3f7f4d05da736ac2986be533421
+root@ubuntu:~$ curl localhost:8081
+<html>
+<head><title>403 Forbidden</title></head>
+<body>
+<center><h1>403 Forbidden</h1></center>
+<hr><center>nginx/1.31.11</center>
+</body>
+</html>
+root@ubuntu:~$ echo "<p>Baris ini ditambahkan dari host</p>" >> /root/situs/index.html
+root@ubuntu:~$ curl localhost:8081
+<html>
+<head><title>403 Forbidden</title></head>
+<body>
+<center><h1>403 Forbidden</h1></center>
+<hr><center>nginx/1.31.11</center>
+</body>
+</html>
+root@ubuntu:~$ docker exec web-bind sh -c 'echo coba > /usr/share/nginx/html/coba.html'
+sh: can't create /usr/share/nginx/html/coba.html: Read-only file system
+root@ubuntu:~$ echo "<h1>Bind mount - Yuyun Maharani - NIM 24231009</h1>" > /root/situs/index.html
+root@ubuntu:~$ echo "<p>Baris ini ditambahkan dari host</p>" >> /root/situs/index.html
+root@ubuntu:~$ chmod 755 /root/situs
+root@ubuntu:~$ chmod 644 /root/situs/index.html
+root@ubuntu:~$ curl localhost:8081
+<h1>Bind mount - Yuyun Maharani - NIM 24231009</h1>
+<p>Baris ini ditambahkan dari host</p>
+root@ubuntu:~$ docker run -d --name db -e MARIADB_ROOT_PASSWORD=rahasia123 -e MARIADB_DATABASE=kampus -v db-data:/var/lib/mysql mariadb:11
+sleep 15
+Unable to find image 'mariadb:11' locally
+11: Pulling from library/mariadb
+245c91b0e5fd: Pull complete 
+808be4f3a338: Pull complete 
+f29a1b68e7c3: Pull complete 
+32d6d8bf1ab8: Pull complete 
+c39eb975a158: Pull complete 
+5b33d1ae4944: Pull complete 
+253bd8dbc51a: Pull complete 
+331c32db490f: Pull complete 
+Digest: sha256:f9c8e1499321d4fef75cd16828bfa6e64a108710ab50c27a27e27812f22afc24
+Status: Downloaded newer image for mariadb:11
+c4dc67ea9888003f34b3e93242c4ef59dae6931a7bbb82bbc75c05a9bf7c7385
+root@ubuntu:~$ docker logs db 2>&1 | grep "ready for connections"
+2026-12-15  1:49:23 0 [Note] mariadbd: ready for connections.
+2026-12-15  1:49:26 0 [Note] mariadbd: ready for connections.
+root@ubuntu:~$ ^[[200~docker exec db mariadb -uroot -prahasia123 kampus -e "CREATE TABLE mahasiswa (nim VARCHAR(12) PRIMARY KEY, nama VARCHAR(60)); INSERT INTO mahasiswa VALUES ('24231009', 'Yuyun Maharani');"~
+docker: command not found
+root@ubuntu:~$ docker exec db mariadb -uroot -prahasia123 kampus -e "SELECT * FROM mahasiswa;"
+--------------
+SELECT * FROM mahasiswa
+--------------
+
+ERROR 1146 (42S02) at line 1: Table 'kampus.mahasiswa' doesn't exist
+root@ubuntu:~$ docker exec db mariadb -uroot -prahasia123 kampus -e "CREATE TABLE mahasiswa (nim VARCHAR(12) PRIMARY KEY, nama VARCHAR(60)); INSERT INTO mahasiswa VALUES ('24231009', 'Yuyun Maharani');"
+root@ubuntu:~$ docker exec db mariadb -uroot -prahasia123 kampus -e "SELECT * FROM mahasiswa;"
+nim     nama
+24231009        Yuyun Maharani
+root@ubuntu:~$ docker rm -f db
+db
+root@ubuntu:~$ docker run -d --name db -e MARIADB_ROOT_PASSWORD=rahasia123 -v db-data:/var/lib/mysql mariadb:11
+4bc06f0fcb8540420e5d38f36c1d8181b8f94648247bbbea8c1e5d9a7d521fca
+root@ubuntu:~$ sleep 15
+root@ubuntu:~$ docker exec db mariadb -uroot -prahasia123 kampus -e "SELECT * FROM mahasiswa;"
+nim     nama
+24231009        Yuyun Maharani
+root@ubuntu:~$ docker run -d --name api-lama nginx:alpine
+84ce86856b957e2fa5cc59b88e353ce7ab37af2d293974f895852cc3a4f4f985
+root@ubuntu:~$ docker run --rm alpine wget -qO- http://api-lama
+Unable to find image 'alpine:latest' locally
+latest: Pulling from library/alpine
+916b0eb93fde: Already exists 
+Digest: sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+Status: Downloaded newer image for alpine:latest
+wget: bad address 'api-lama'
+root@ubuntu:~$ docker network create jaringan-lab
+cb2732dd011200d60d4e82f67a2061c63d2dce69038d9c3ff04b81f05de0162d
+root@ubuntu:~$ docker run -d --name api --network jaringan-lab nginx:alpine
+a2a1a72d771606b6b660b55f16923b2d37337656247486371eadbaa84610d7f2
+root@ubuntu:~$ docker run --rm --network jaringan-lab alpine wget -qO- http://api
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<style>
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Welcome to nginx!</h1>
+<p>If you see this page, nginx is successfully installed and working.
+Further configuration is required for the web server, reverse proxy, 
+API gateway, load balancer, content cache, or other features.</p>
+
+<p>For online documentation and support please refer to
+<a href="https://nginx.org/">nginx.org</a>.<br/>
+To engage with the community please visit
+<a href="https://community.nginx.org/">community.nginx.org</a>.<br/>
+For enterprise grade support, professional services, additional 
+security features and capabilities please refer to
+<a href="https://f5.com/nginx">f5.com/nginx</a>.</p>
+
+<p><em>Thank you for using nginx.</em></p>
+</body>
+</html>
+root@ubuntu:~$ docker network connect jaringan-lab db
+root@ubuntu:~$ docker run -d --name adminer --network jaringan-lab -p 8082:8080 adminer
+783b78e6bc5a45288c1b8b51752e3f9a461256e0df3bfd5b1d1f44f1ee339e42
+root@ubuntu:~$ docker ps
+CONTAINER ID   IMAGE          COMMAND                  CREATED              STATUS              PORTS                                         NAMES
+783b78e6bc5a   adminer        "entrypoint.sh docke…"   11 seconds ago       Up 11 seconds       0.0.0.0:8082->8080/tcp, [::]:8082->8080/tcp   adminer
+a2a1a72d7716   nginx:alpine   "/docker-entrypoint.…"   53 seconds ago       Up 53 seconds       80/tcp                                        api
+84ce86856b95   nginx:alpine   "/docker-entrypoint.…"   About a minute ago   Up About a minute   80/tcp                                        api-lama
+4bc06f0fcb85   mariadb:11     "docker-entrypoint.s…"   2 minutes ago        Up 2 minutes        3306/tcp                                      db
+cfb4c09cef38   nginx:alpine   "/docker-entrypoint.…"   10 minutes ago       Up 10 minutes       0.0.0.0:8081->80/tcp, [::]:8081->80/tcp       web-bind
+20f190e557a0   nginx:alpine   "/docker-entrypoint.…"   13 minutes ago       Up 13 minutes       0.0.0.0:8080->80/tcp, [::]:8080->80/tcp       web-baru
+root@ubuntu:~$ docker ps -a
+CONTAINER ID   IMAGE          COMMAND                  CREATED              STATUS              PORTS                                         NAMES
+783b78e6bc5a   adminer        "entrypoint.sh docke…"   31 seconds ago       Up 31 seconds       0.0.0.0:8082->8080/tcp, [::]:8082->8080/tcp   adminer
+a2a1a72d7716   nginx:alpine   "/docker-entrypoint.…"   About a minute ago   Up About a minute   80/tcp                                        api
+84ce86856b95   nginx:alpine   "/docker-entrypoint.…"   About a minute ago   Up About a minute   80/tcp                                        api-lama
+4bc06f0fcb85   mariadb:11     "docker-entrypoint.s…"   2 minutes ago        Up 2 minutes        3306/tcp                                      db
+cfb4c09cef38   nginx:alpine   "/docker-entrypoint.…"   11 minutes ago       Up 11 minutes       0.0.0.0:8081->80/tcp, [::]:8081->80/tcp       web-bind
+20f190e557a0   nginx:alpine   "/docker-entrypoint.…"   13 minutes ago       Up 13 minutes       0.0.0.0:8080->80/tcp, [::]:8080->80/tcp       web-baru
+root@ubuntu:~$ docker volume ls
+DRIVER    VOLUME NAME
+local     data-web
+local     db-data
+root@ubuntu:~$ docker network ls
+NETWORK ID     NAME           DRIVER    SCOPE
+e0ccb625436d   bridge         bridge    local
+4f8667883989   host           host      local
+cb2732dd0112   jaringan-lab   bridge    local
+3f6737835f59   none           null      local
+root@ubuntu:~$ docker exec db mariadb -uroot -prahasia123 kampus -e "SELECT * FROM mahasiswa;"
+nim     nama
+24231009        Yuyun Maharani
+root@ubuntu:~$ history > /root/riwayat.txt && cat /root/riwayat.txt
+    1  cat /etc/os-release~
+    2  cat /etc/os-release
+    3  hostname
+    4  whoami
+    5  nproc
+    6  free -h
+    7  df -h /
+    8  pwd
+    9  ls -la
+   10  cd /
+   11  ls
+   12  cd ~
+   13  mkdir -p /tmp/praktikum
+   14  cd /tmp/praktikum
+   15  echo "Praktikum Cloud UNRIYO - NIM 12345" > identitas.txt
+   16  echo "Server dibuat: $(date)" >> identitas.txt
+   17  cat identitas.txt
+   18  cp identitas.txt salinan.txt
+   19  mv salinan.txt arsip.txt
+   20  ls -l
+   21  cd /tmp/praktikum
+   22  id tamu
+   23  echo "Data rahasia NIM 12345" > rahasia.txt
+   24  chmod 600 rahasia.txt
+   25  ls -l rahasia.txt
+   26  su - tamu -c "cat /tmp/praktikum/rahasia.txt"
+   27  chmod 644 rahasia.txt
+   28  su - tamu -c "cat /tmp/praktikum/rahasia.txt"
+   29  history > /tmp/praktikum/riwayat.txt
+   30  cat /tmp/praktikum/identitas.txt /tmp/praktikum/riwayat.txt
+   31  cd
+   32  cd ~
+   33  ls /etc | head -20
+   34  ls -l /var/log
+   35  tail -5 /etc/passwd
+   36  ls -ld /home /root /tmp
+   37  useradd -m -s /bin/bash mhs24231009
+   38  echo "mhs24231009:Cloud2026" | chpasswd
+   39  usermod -aG sudo mhs24231009
+   40  id mhs24231009
+   41  su - mhs24231009
+   42  apt update && apt install -y docker.io
+   43  ]docker run --rm hello-world
+   44  docker run --rm hello-world
+   45  docker pull adminer
+   46  docker volume create data-web
+   47  docker run -d --name web -p 8080:80 -v data-web:/usr/share/nginx/html nginx:alpine
+   48  docker exec web sh -c 'echo "<h1>Data di volume - NIM 24231009</h1>" > /usr/share/nginx/html/index.html'
+   49  curl localhost:8080
+   50  docker rm -f web
+   51  docker run -d --name web-baru -p 8080:80 -v data-web:/usr/share/nginx/html nginx:alpine
+   52  curl localhost:8080
+   53  docker volume inspect data-web
+   54  mkdir -p /root/situs
+   55  echo "<h1>Bind mount - [nama] - NIM 24231009</h1>" > /root/situs/index.html
+   56  docker run -d --name web-bind -p 8081:80 -v /root/situs:/usr/share/nginx/html:ro nginx:alpine
+   57  curl localhost:8081
+   58  echo "<p>Baris ini ditambahkan dari host</p>" >> /root/situs/index.html
+   59  curl localhost:8081
+   60  docker exec web-bind sh -c 'echo coba > /usr/share/nginx/html/coba.html'
+   61  echo "<h1>Bind mount - Yuyun Maharani - NIM 24231009</h1>" > /root/situs/index.html
+   62  echo "<p>Baris ini ditambahkan dari host</p>" >> /root/situs/index.html
+   63  chmod 755 /root/situs
+   64  chmod 644 /root/situs/index.html
+   65  curl localhost:8081
+   66  docker run -d --name db -e MARIADB_ROOT_PASSWORD=rahasia123 -e MARIADB_DATABASE=kampus -v db-data:/var/lib/mysql mariadb:11
+   67  sleep 15
+   68  docker logs db 2>&1 | grep "ready for connections"
+   69  docker exec db mariadb -uroot -prahasia123 kampus -e "CREATE TABLE mahasiswa (nim VARCHAR(12) PRIMARY KEY, nama VARCHAR(60)); INSERT INTO mahasiswa VALUES ('24231009', 'Yuyun Maharani');"~
+   70  docker exec db mariadb -uroot -prahasia123 kampus -e "SELECT * FROM mahasiswa;"
+   71  docker exec db mariadb -uroot -prahasia123 kampus -e "CREATE TABLE mahasiswa (nim VARCHAR(12) PRIMARY KEY, nama VARCHAR(60)); INSERT INTO mahasiswa VALUES ('24231009', 'Yuyun Maharani');"
+   72  docker exec db mariadb -uroot -prahasia123 kampus -e "SELECT * FROM mahasiswa;"
+   73  docker rm -f db
+   74  docker run -d --name db -e MARIADB_ROOT_PASSWORD=rahasia123 -v db-data:/var/lib/mysql mariadb:11
+   75  sleep 15
+   76  docker exec db mariadb -uroot -prahasia123 kampus -e "SELECT * FROM mahasiswa;"
+   77  docker run -d --name api-lama nginx:alpine
+   78  docker run --rm alpine wget -qO- http://api-lama
+   79  docker network create jaringan-lab
+   80  docker run -d --name api --network jaringan-lab nginx:alpine
+   81  docker run --rm --network jaringan-lab alpine wget -qO- http://api
+   82  docker network connect jaringan-lab db
+   83  docker run -d --name adminer --network jaringan-lab -p 8082:8080 adminer
+   84  docker ps
+   85  docker ps -a
+   86  docker volume ls
+   87  docker network ls
+   88  docker exec db mariadb -uroot -prahasia123 kampus -e "SELECT * FROM mahasiswa;"
+   89  history > /root/riwayat.txt && cat /root/riwayat.txt
